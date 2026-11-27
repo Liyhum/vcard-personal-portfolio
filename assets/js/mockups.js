@@ -456,6 +456,154 @@
         };
         draw();
       }
+    },
+
+    'nitrogen-pos': {
+      tag: 'SAAS POS // RUST AXUM + FLUTTER OFFLINE SYNC',
+      title: 'Nitrogen POS — Cashier & Outlet Telemetry',
+      render(root) {
+        let count = 4;
+        let queued = 0;
+        let offline = false;
+        let revenue = 827000;
+        const draw = () => {
+          const total = count * 10000;
+          root.innerHTML = renderPhoneFrame('Nitrogen POS', [['pos', 'Kasir'], ['owner', 'Owner']], 'pos', `
+            <div class="mk-card">
+              <div class="mk-card-top">
+                <span class="mk-mono">${offline ? 'OFFLINE SQLITE MODE' : 'CLOUD SYNCED ●'}</span>
+                <button id="npNet" class="mk-btn-ghost" style="padding:4px 8px;font-size:10px;">${offline ? 'Go Online' : 'Simulate Offline'}</button>
+              </div>
+              <strong>Isi Baru Nitrogen (Mobil)</strong>
+              <p class="mk-muted">${count}× ban @ Rp 10.000 = Rp ${total.toLocaleString('id-ID')}</p>
+              <div class="mk-row" style="margin-top:10px;">
+                <button id="npAdd" class="mk-btn-ghost">+1 Ban</button>
+                <button id="npPay" class="mk-btn-white">Bayar &amp; Cetak 58mm</button>
+              </div>
+            </div>
+            <div class="mk-card">
+              <span class="mk-mono">OUTLET SUMMARY (KALIMALANG)</span>
+              <strong>Omzet Hari Ini: Rp ${revenue.toLocaleString('id-ID')}</strong>
+              <p class="mk-muted">Pending Sync Queue: ${queued} trx • ESC/POS Ready ✓</p>
+            </div>
+          `);
+          root.querySelector('#npNet').addEventListener('click', () => {
+            offline = !offline;
+            if (!offline) queued = 0;
+            draw();
+          });
+          root.querySelector('#npAdd').addEventListener('click', () => { count = (count % 6) + 1; draw(); });
+          root.querySelector('#npPay').addEventListener('click', () => {
+            revenue += total;
+            if (offline) queued += 1;
+            draw();
+          });
+        };
+        draw();
+      }
+    },
+
+    'auto-highlight': {
+      tag: 'ON-DEVICE AI // LITERT YAMNET + RUST BOOKING',
+      title: 'Padel App & Auto Highlight — AI Clipper',
+      render(root) {
+        let sport = 'Padel';
+        let threshold = 35;
+        let clips = [
+          { time: '00:55', label: 'Sorakan + Smash', score: '0.89' },
+          { time: '04:18', label: 'Peluit Wasit', score: '0.76' }
+        ];
+        const draw = () => {
+          root.innerHTML = renderPhoneFrame('Auto Highlight', [['ai', 'Highlight AI']], 'ai', `
+            <div class="mk-card">
+              <span class="mk-mono">YAMNET ON-DEVICE (4-THREAD PARALLEL)</span>
+              <div class="mk-row" style="margin-top:8px;">
+                ${['Padel', 'Badminton', 'Futsal'].map(s => `<button class="${sport === s ? 'mk-btn-white' : 'mk-btn-ghost'}" data-sport="${s}" style="padding:6px 10px;font-size:11px;">${s}</button>`).join('')}
+              </div>
+              <p class="mk-muted" style="margin-top:8px;">Audio threshold: 0.${threshold} • Lossless MediaMuxer cut</p>
+              <button id="ahScan" class="mk-btn-white" style="width:100%;margin-top:8px;">Analyze Gallery Match (${sport}) →</button>
+            </div>
+            <div class="mk-card">
+              <span class="mk-mono">DETECTED MOMENTS (${clips.length})</span>
+              ${clips.slice(0, 3).map(c => `<div class="mk-muted" style="margin-top:6px;">✦ ${c.time} · ${c.label} (${c.score})</div>`).join('')}
+            </div>
+          `);
+          root.querySelectorAll('[data-sport]').forEach(b => b.addEventListener('click', () => { sport = b.dataset.sport; draw(); }));
+          root.querySelector('#ahScan').addEventListener('click', () => {
+            clips.unshift({ time: '07:42', label: `${sport} Rally Peak`, score: '0.92' });
+            draw();
+          });
+        };
+        draw();
+      }
+    },
+
+    'agro-grader': {
+      tag: 'OFFLINE COMPUTER VISION // PURE DART + SNI',
+      title: 'Agro Grader — Green Bean Quality Scanner',
+      render(root) {
+        let weightGrams = 14.4;
+        const sampleDefects = 14.2;
+        const draw = () => {
+          const per300g = ((sampleDefects / weightGrams) * 300).toFixed(1);
+          const grade = per300g <= 11 ? 'Mutu 1' : per300g <= 25 ? 'Mutu 2' : per300g <= 225 ? 'Mutu 3–6' : 'Di luar mutu (>225)';
+          root.innerHTML = renderPhoneFrame('Agro Grader', [['cv', 'Hasil Grading']], 'cv', `
+            <div class="mk-card">
+              <span class="mk-mono">SNI 01-2907-2008 ESTIMATION</span>
+              <strong>${grade}</strong>
+              <p class="mk-muted">Nilai cacat / 300g: ${per300g} • 90 biji terukur (30mm ref)</p>
+              <div class="mk-row" style="margin-top:10px;">
+                <button id="agW1" class="mk-btn-ghost">Sampel 14.4g</button>
+                <button id="agW2" class="mk-btn-white">Sampel 300g</button>
+              </div>
+            </div>
+            <div class="mk-card">
+              <span class="mk-mono">CIELAB &amp; MORPHOLOGY BREAKDOWN</span>
+              <p class="mk-muted">Normal: 60 · Hitam: 8 · Sebagian: 6 · Coklat: 8</p>
+            </div>
+          `);
+          root.querySelector('#agW1').addEventListener('click', () => { weightGrams = 14.4; draw(); });
+          root.querySelector('#agW2').addEventListener('click', () => { weightGrams = 300.0; draw(); });
+        };
+        draw();
+      }
+    },
+
+    'pohon-saya': {
+      tag: 'WEB COMMERCE // RUST AXUM + 360° VIEWER',
+      title: 'Pohon Saya — 360° Interactive Tree Card',
+      render(root) {
+        let angle = 0;
+        let status = 'Tersedia';
+        const draw = () => {
+          const frame = String(Math.round((angle / 360) * 24) % 24).padStart(2, '0');
+          root.innerHTML = `
+            <div class="mk-shell">
+              <div class="mk-topbar">
+                <span class="mk-logo">Pohon Saya <small>DR-014</small></span>
+                <span class="mk-pill">Status: ${status}</span>
+              </div>
+              <div class="mk-panel">
+                <div class="mk-card-top">
+                  <span class="mk-mono">360° WEBP FRAME // #${frame} (${angle}°)</span>
+                  <span class="mk-mono">1.52m · Durian Musang King</span>
+                </div>
+                <input type="range" min="0" max="360" step="15" value="${angle}" id="psSpin" style="width:100%;margin:14px 0;accent-color:#fff;">
+                <div class="mk-row" style="justify-content:space-between;">
+                  <button id="psStatus" class="mk-btn-ghost">Toggle Status</button>
+                  <span class="mk-pill">Order via WhatsApp Ready ✓</span>
+                </div>
+              </div>
+            </div>
+          `;
+          root.querySelector('#psSpin').addEventListener('input', e => { angle = Number(e.target.value); draw(); });
+          root.querySelector('#psStatus').addEventListener('click', () => {
+            status = status === 'Tersedia' ? 'Sedang dipesan' : 'Tersedia';
+            draw();
+          });
+        };
+        draw();
+      }
     }
   };
 
