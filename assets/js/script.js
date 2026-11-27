@@ -202,3 +202,161 @@ window.addEventListener('scroll', () => {
     link.classList.toggle('active', link.getAttribute('href') === `#${currentSection}`);
   });
 });
+
+// 7. Image Zoom Lightbox (Click any project screenshot to inspect & zoom)
+(function initImageLightbox() {
+  const modal = document.createElement('div');
+  modal.className = 'lightbox-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.innerHTML = `
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lbCaption">Image Preview</div>
+      <div class="lightbox-controls">
+        <button type="button" class="lb-btn" id="lbZoomOut" title="Zoom Out (-)">−</button>
+        <button type="button" class="lb-btn" id="lbZoomReset" title="Reset Zoom (0)">100%</button>
+        <button type="button" class="lb-btn" id="lbZoomIn" title="Zoom In (+)">+</button>
+        <button type="button" class="lb-btn" id="lbClose" title="Close (ESC)">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lbStage">
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">←</button>
+      <img class="lightbox-img" id="lbImg" alt="">
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next image">→</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const imgEl = modal.querySelector('#lbImg');
+  const captionEl = modal.querySelector('#lbCaption');
+  const resetBtn = modal.querySelector('#lbZoomReset');
+  const prevBtn = modal.querySelector('#lbPrev');
+  const nextBtn = modal.querySelector('#lbNext');
+  const stage = modal.querySelector('#lbStage');
+
+  let items = [];
+  let idx = 0;
+  let scale = 1;
+  let panX = 0;
+  let panY = 0;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  function applyTransform() {
+    imgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    imgEl.classList.toggle('zoomed', scale > 1);
+    resetBtn.textContent = `${Math.round(scale * 100)}%`;
+  }
+
+  function resetZoom() {
+    scale = 1;
+    panX = 0;
+    panY = 0;
+    applyTransform();
+  }
+
+  function setZoom(nextScale) {
+    scale = Math.min(4, Math.max(1, Number(nextScale.toFixed(2))));
+    if (scale === 1) {
+      panX = 0;
+      panY = 0;
+    }
+    applyTransform();
+  }
+
+  function showSlide(newIndex) {
+    if (!items.length) return;
+    idx = (newIndex + items.length) % items.length;
+    const item = items[idx];
+    imgEl.src = item.src;
+    imgEl.alt = item.alt;
+    const countSuffix = items.length > 1 ? ` (${idx + 1} / ${items.length})` : '';
+    captionEl.textContent = (item.alt || 'Screenshot') + countSuffix;
+    prevBtn.style.display = items.length > 1 ? 'grid' : 'none';
+    nextBtn.style.display = items.length > 1 ? 'grid' : 'none';
+    resetZoom();
+  }
+
+  function close() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    resetZoom();
+  }
+
+  // Attach zoom hint & click trigger to every visual card
+  document.querySelectorAll('.card-visual, .featured-gallery').forEach(visual => {
+    if (!visual.querySelector('.zoom-hint')) {
+      const hint = document.createElement('span');
+      hint.className = 'zoom-hint';
+      hint.textContent = '⤢ Zoom';
+      visual.appendChild(hint);
+    }
+
+    visual.addEventListener('click', e => {
+      if (e.target.closest('button, a')) return;
+      const imgs = [...visual.querySelectorAll('img')];
+      if (!imgs.length) return;
+      items = imgs.map(im => ({ src: im.getAttribute('src'), alt: im.getAttribute('alt') || '' }));
+      const activeIdx = imgs.findIndex(im => im.classList.contains('active'));
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      showSlide(activeIdx >= 0 ? activeIdx : 0);
+    });
+  });
+
+  modal.querySelector('#lbClose').addEventListener('click', close);
+  modal.querySelector('#lbZoomIn').addEventListener('click', () => setZoom(scale + 0.5));
+  modal.querySelector('#lbZoomOut').addEventListener('click', () => setZoom(scale - 0.5));
+  resetBtn.addEventListener('click', resetZoom);
+  prevBtn.addEventListener('click', () => showSlide(idx - 1));
+  nextBtn.addEventListener('click', () => showSlide(idx + 1));
+
+  stage.addEventListener('click', e => {
+    if (e.target === stage) close();
+  });
+
+  imgEl.addEventListener('dblclick', () => {
+    if (scale > 1) resetZoom();
+    else setZoom(2.2);
+  });
+
+  stage.addEventListener('wheel', e => {
+    if (!modal.classList.contains('open')) return;
+    e.preventDefault();
+    setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, { passive: false });
+
+  imgEl.addEventListener('pointerdown', e => {
+    if (scale <= 1) return;
+    dragging = true;
+    startX = e.clientX - panX;
+    startY = e.clientY - panY;
+    imgEl.classList.add('dragging');
+    imgEl.setPointerCapture(e.pointerId);
+  });
+
+  imgEl.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    panX = e.clientX - startX;
+    panY = e.clientY - startY;
+    applyTransform();
+  });
+
+  const stopDrag = () => {
+    dragging = false;
+    imgEl.classList.remove('dragging');
+  };
+  imgEl.addEventListener('pointerup', stopDrag);
+  imgEl.addEventListener('pointercancel', stopDrag);
+
+  window.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === '+' || e.key === '=') setZoom(scale + 0.5);
+    else if (e.key === '-') setZoom(scale - 0.5);
+    else if (e.key === '0') resetZoom();
+    else if (e.key === 'ArrowLeft') showSlide(idx - 1);
+    else if (e.key === 'ArrowRight') showSlide(idx + 1);
+  });
+})();
