@@ -1213,3 +1213,457 @@ img {
 .project-card:hover .card-visual .roblox-slide.active {
   transform: translateZ(30px) scale(1.03);
 }
+
+/* ==========================================================================
+   INTERACTIVE MOCKUP BUTTONS & SANDBOX MODAL
+   ========================================================================== */
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.btn-mockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-pure);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-mockup:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-ext {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.btn-ext:hover {
+  color: var(--paper-pure);
+}
+
+.mockup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 5, 7, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mockup-modal.open {
+  display: flex;
+}
+
+.mockup-dialog {
+  width: 100%;
+  max-width: 960px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #0b0b0f;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.mockup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #0e0e13;
+}
+
+.mockup-head-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.mockup-head h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--paper-pure);
+}
+
+.mockup-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--paper-pure);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mockup-close:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.mockup-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* Mockup Inner UI Controls */
+.mk-shell, .mk-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 18px;
+}
+
+.mk-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+}
+
+.mk-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mk-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mk-logo {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.mk-logo small {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+.mk-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.mk-tab {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+
+.mk-tab.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line);
+}
+
+.mk-pill, .mk-stat-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mk-mono {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mk-muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mk-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.mk-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #060608;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.mk-input:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.mk-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mk-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mk-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.mk-btn-white:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.mk-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  color: #fff;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.mk-btn-ghost:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mk-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #07070a;
+}
+
+.mk-terminal {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #040406;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: #d4d4d8;
+  white-space: pre-wrap;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.mk-progress {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.mk-progress > div {
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.35s ease;
+}
+
+.mk-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+  margin: 6px 0;
+}
+
+.mk-wave span {
+  width: 6px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.mk-wave.anim span {
+  background: #ffffff;
+  animation: mkWave 0.7s infinite alternate ease-in-out;
+}
+
+.mk-wave.anim span:nth-child(2) { animation-delay: 0.1s; }
+.mk-wave.anim span:nth-child(3) { animation-delay: 0.25s; }
+.mk-wave.anim span:nth-child(4) { animation-delay: 0.15s; }
+.mk-wave.anim span:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes mkWave {
+  from { height: 6px; }
+  to { height: 24px; }
+}
+
+/* Smartphone Frame inside Modal */
+.mk-phone-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.mk-phone {
+  width: 100%;
+  max-width: 340px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 28px;
+  background: #060609;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.mk-phone-notch {
+  width: 84px;
+  height: 14px;
+  background: #14141a;
+  border-radius: 99px;
+  margin: 0 auto;
+}
+
+.mk-phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mk-phone-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+}
+
+.mk-phone-nav {
+  display: flex;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.mk-phone-nav button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.mk-phone-nav button.active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .mk-split, .mk-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

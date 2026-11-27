@@ -31,7 +31,7 @@
 
         <div class="nav-menu">
           <a href="#overview" class="nav-link active">Overview</a>
-          <a href="#work" class="nav-link">Selected Work (09)</a>
+          <a href="#work" class="nav-link">Selected Work (18)</a>
           <a href="#stack" class="nav-link">Architecture</a>
           <a href="#about" class="nav-link">About</a>
           <a href="#contact" class="nav-link">Contact</a>
@@ -69,7 +69,7 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#work" class="btn-primary">Explore Selected Work (09) ↓</a>
+              <a href="#work" class="btn-primary">Explore Selected Work (18) ↓</a>
               <a href="assets/CV ATS_Muhammad Muhyillail.pdf" download class="btn-secondary">Download CV ↗</a>
             </div>
 
@@ -79,7 +79,7 @@
                 <span class="stat-lbl">Years Experience</span>
               </div>
               <div class="stat-item">
-                <span class="stat-val">09+</span>
+                <span class="stat-val">18+</span>
                 <span class="stat-lbl">Shipped Systems</span>
               </div>
               <div class="stat-item">
@@ -140,10 +140,10 @@
           </div>
 
           <div class="filter-group">
-            <button class="filter-btn active" data-filter-btn="all">All Work (09)</button>
-            <button class="filter-btn" data-filter-btn="mobile">Mobile Apps (04)</button>
-            <button class="filter-btn" data-filter-btn="web">Web Platforms (02)</button>
-            <button class="filter-btn" data-filter-btn="systems">Simulations &amp; Audio (03)</button>
+            <button class="filter-btn active" data-filter-btn="all">All Work (18)</button>
+            <button class="filter-btn" data-filter-btn="mobile">Mobile Apps (05)</button>
+            <button class="filter-btn" data-filter-btn="web">Web &amp; Backend (05)</button>
+            <button class="filter-btn" data-filter-btn="systems">Simulations &amp; Engines (09)</button>
           </div>
         </div>
 
@@ -192,10 +192,13 @@
                 <span>Live Event Metrics</span>
                 <strong>570+ Votes Cast · 20+ Models</strong>
               </div>
-              <a href="https://trecblx.com" target="_blank" rel="noreferrer" class="live-link-btn">
-                <span>Visit trecblx.com</span>
-                <span>↗</span>
-              </a>
+              <div class="mk-row">
+                <button type="button" class="btn-mockup" data-mockup="trecblx">Try Interactive Mockup ✦</button>
+                <a href="https://trecblx.com" target="_blank" rel="noreferrer" class="live-link-btn">
+                  <span>Visit trecblx.com</span>
+                  <span>↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -238,12 +241,16 @@
                   <strong>1M+ Robux Generated</strong>
                 </div>
               </div>
+            
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="treckl">Try Interactive Mockup ✦</button>
+              </div>
             </div>
           </article>
 
           <!-- Project 03: JID Mobile -->
           <article class="project-card" data-filter-item data-category="mobile">
-            <a href="https://play.google.com/store/apps/details?id=com.jasamarga.jid&hl=id" target="_blank" rel="noreferrer">
+            
               <div class="card-visual">
                 <img src="./assets/images/jid - 4.png" alt="JID Mobile dashboard" loading="lazy">
                 <span class="card-index">03</span>
@@ -267,8 +274,12 @@
                     <strong>National Toll Infrastructure</strong>
                   </div>
                 </div>
+              
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="jid">Try Interactive Mockup ✦</button><a href="https://play.google.com/store/apps/details?id=com.jasamarga.jid&hl=id" target="_blank" rel="noreferrer" class="btn-ext">Play Store ↗</a>
               </div>
-            </a>
+            </div>
+            
           </article>
 
           <!-- Project 04: PULSE / DJ Bridge -->
@@ -304,6 +315,10 @@
                   <span>Features</span>
                   <strong>Dual Deck · Cue · Sync · Loop</strong>
                 </div>
+              </div>
+            
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="dj-bridge">Try Interactive Mockup ✦</button>
               </div>
             </div>
           </article>
@@ -344,6 +359,10 @@
                   <strong>Geotagged Radius Check</strong>
                 </div>
               </div>
+            
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="pim">Try Interactive Mockup ✦</button>
+              </div>
             </div>
           </article>
 
@@ -372,16 +391,32 @@
                   <strong>Encrypted Payment Gateway</strong>
                 </div>
               </div>
+            
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="pintar">Try Interactive Mockup ✦</button>
+              </div>
             </div>
           </article>
 
           <!-- Project 07: SALMON -->
           <article class="project-card" data-filter-item data-category="mobile">
-            <a href="https://play.google.com/store/apps/details?id=com.pusdalpsdkp.salmon&hl=id" target="_blank" rel="noreferrer">
-              <div class="card-visual">
-                <img src="./assets/images/Salmon.png" alt="SALMON maritime system interface" loading="lazy">
+              <div class="card-visual" data-gallery>
+                <div class="featured-slides">
+                  <img class="roblox-slide active" src="./assets/images/salmon-dashboard.png" alt="SALMON Dashboard Ringkasan Armada" loading="lazy">
+                  <img class="roblox-slide" src="./assets/images/salmon-armada.png" alt="SALMON Daftar Armada & Status SKAT" loading="lazy">
+                  <img class="roblox-slide" src="./assets/images/salmon-peta.png" alt="SALMON Peta Tracking Maritim" loading="lazy">
+                  <img class="roblox-slide" src="./assets/images/salmon-scan.png" alt="SALMON Pindai QR Code & Kartu NFC SKAT" loading="lazy">
+                </div>
+                <button class="gallery-control gallery-prev" type="button" data-gallery-prev aria-label="Previous slide">←</button>
+                <button class="gallery-control gallery-next" type="button" data-gallery-next aria-label="Next slide">→</button>
+                <div class="gallery-dots">
+                  <button class="active" type="button" data-gallery-dot="0"></button>
+                  <button type="button" data-gallery-dot="1"></button>
+                  <button type="button" data-gallery-dot="2"></button>
+                  <button type="button" data-gallery-dot="3"></button>
+                </div>
                 <span class="card-index">07</span>
-                <span class="card-tag">PUBLIC SERVICE</span>
+                <span class="card-tag">PUBLIC SERVICE // 01—04</span>
                 <div class="card-glare"></div>
               </div>
               <div class="card-body">
@@ -401,13 +436,17 @@
                     <strong>Google Play Store</strong>
                   </div>
                 </div>
+              
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="salmon">Try Interactive Mockup ✦</button><a href="https://play.google.com/store/apps/details?id=com.pusdalpsdkp.salmon&hl=id" target="_blank" rel="noreferrer" class="btn-ext">Play Store ↗</a>
               </div>
-            </a>
+            </div>
+            
           </article>
 
           <!-- Project 08: AC Maintenance -->
           <article class="project-card" data-filter-item data-category="mobile">
-            <a href="https://play.google.com/store/apps/details?id=com.dilam.acmaintenance&hl=id" target="_blank" rel="noreferrer">
+            
               <div class="card-visual">
                 <img src="./assets/images/AC.png" alt="AC Maintenance app interface" loading="lazy">
                 <span class="card-index">08</span>
@@ -431,8 +470,12 @@
                     <strong>GPS Validation &amp; Sign-off</strong>
                   </div>
                 </div>
+              
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="ac">Try Interactive Mockup ✦</button><a href="https://play.google.com/store/apps/details?id=com.dilam.acmaintenance&hl=id" target="_blank" rel="noreferrer" class="btn-ext">Play Store ↗</a>
               </div>
-            </a>
+            </div>
+            
           </article>
 
           <!-- Project 09: Pink Beach Resort & Club -->
@@ -470,6 +513,322 @@
                   <span>World Design</span>
                   <strong>Resort · Beach Club · Audio</strong>
                 </div>
+              </div>
+            
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="pinkbeach">Try Interactive Mockup ✦</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 10: Donation Webhook Bridge & Admin Panel (vercel-server) -->
+          <article class="project-card" data-filter-item data-category="web">
+            <div class="card-visual">
+              <img src="./assets/images/web/vercel-donation-admin.png" alt="Donation Webhook Bridge & SociaBuzz Admin Panel" loading="lazy">
+              <span class="card-index">10</span>
+              <span class="card-tag">SERVERLESS // WEBHOOKS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Backend &amp; Admin Web / Vercel Serverless</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">Donation Webhook Bridge</h3>
+              <p class="card-desc">Serverless payment webhook router (Saweria, BagiBagi, SociaBuzz) with HMAC-SHA256 signature verification, multi-tenant Edge Config routing, real-time game forwarding, and an Admin Panel with Excel export.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Security</span>
+                  <strong>HMAC-SHA256 &amp; Unit Tests</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Use Case</span>
+                  <strong>Real-Time Donation Ingestion</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="donation-bridge">Try Interactive Mockup ✦</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 11: Roblox DataStore Migrator Pro -->
+          <article class="project-card" data-filter-item data-category="web">
+            <div class="card-visual">
+              <img src="./assets/images/web/datastore-migrator.png" alt="Roblox DataStore Migrator Pro Web UI" loading="lazy">
+              <span class="card-index">11</span>
+              <span class="card-tag">DATA PIPELINE // SSE</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Web Tool / Node.js + Open Cloud v1</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">DataStore Migrator Pro</h3>
+              <p class="card-desc">Web-based DataStore migration and JSON backup console across Universes via Open Cloud v1 API. Features automatic HTTP 429 rate-limit exponential backoff and Server-Sent Events (SSE) live progress logs.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Resilience</span>
+                  <strong>429 Exponential Backoff</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Use Case</span>
+                  <strong>Zero-Loss Data Migration</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="migrator">Try Interactive Mockup ✦</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 12: Nightfall Audio & Asset Studio -->
+          <article class="project-card" data-filter-item data-category="web">
+            <div class="card-visual">
+              <img src="./assets/images/web/nightfall-audio-studio.png" alt="Nightfall Audio & Asset Studio UI" loading="lazy">
+              <span class="card-index">12</span>
+              <span class="card-tag">MEDIA STUDIO // FFMPEG</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Full-Stack Workstation / Express + Discord.js</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">Nightfall Audio Studio</h3>
+              <p class="card-desc">Full-stack audio processing workstation &amp; Discord bot automation. Handles audio decoding, auto-splitting long tracks via FFmpeg, multi-profile queue management, and real-time SSE terminal log streaming.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Engine</span>
+                  <strong>FFmpeg · Discord.js · SSE</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Use Case</span>
+                  <strong>Automated Audio Pipeline</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="audio-studio">Try Interactive Mockup ✦</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 13: SANTARA - Social Hangout -->
+          <article class="project-card" data-filter-item data-category="systems">
+            <div class="card-visual" data-gallery>
+              <div class="featured-slides">
+                <img class="roblox-slide active" src="./assets/images/Roblox/santara-1.jpg" alt="SANTARA Social Hangout thumbnail" loading="lazy">
+                <img class="roblox-slide" src="./assets/images/Roblox/santara-2.webp" alt="SANTARA Social Hangout environment" loading="lazy">
+              </div>
+              <button class="gallery-control gallery-prev" type="button" data-gallery-prev aria-label="Previous slide">←</button>
+              <button class="gallery-control gallery-next" type="button" data-gallery-next aria-label="Next slide">→</button>
+              <div class="gallery-dots">
+                <button class="active" type="button" data-gallery-dot="0"></button>
+                <button type="button" data-gallery-dot="1"></button>
+              </div>
+              <span class="card-index">13</span>
+              <span class="card-tag">SOCIAL WORLD // 18.1K+ VISITS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Real-Time Simulation / Komunitas Santara</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">SANTARA - Social Hangout</h3>
+              <p class="card-desc">Nature-themed multiplayer social world supporting 50-player instances with spatial voice chat, synchronized lake fishing mechanics, group pose emotes, and custom atmospheric lighting.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Metrics</span>
+                  <strong>18.1K+ Visits · 89 Likes</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Scale</span>
+                  <strong>50-Player Spatial Voice</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="santara">Try Interactive Mockup ✦</button>
+                <a href="https://www.roblox.com/games/134814005046984/SANTARA-Social-Hangout" target="_blank" rel="noreferrer" class="btn-ext">View Game ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 14: SODOR [35 PLAYERS] -->
+          <article class="project-card" data-filter-item data-category="systems">
+            <div class="card-visual">
+              <img src="./assets/images/Roblox/sodor.jpg" alt="SODOR 35 Players Arena" loading="lazy">
+              <span class="card-index">14</span>
+              <span class="card-tag">COMBAT ENGINE // 35 PLAYERS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Multiplayer Action Engine / HAI LABS</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">SODOR [35 PLAYERS]</h3>
+              <p class="card-desc">Competitive Gobak Sodor arena engineered with a Perfect Dodge freeze-frame decoy clone system, server-validated slash hitboxes, 3-second teammate revive state machine, and unlockable combat styles.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Mechanics</span>
+                  <strong>Perfect Dodge &amp; Hitbox Sync</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Scale</span>
+                  <strong>35-Player Battlegrounds</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="sodor">Try Interactive Mockup ✦</button>
+                <a href="https://www.roblox.com/games/116025540042250/SODOR" target="_blank" rel="noreferrer" class="btn-ext">View Game ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 15: [R6] THE PIT -->
+          <article class="project-card" data-filter-item data-category="systems">
+            <div class="card-visual" data-gallery>
+              <div class="featured-slides">
+                <img class="roblox-slide active" src="./assets/images/Roblox/the-pit-1.webp" alt="THE PIT neon urban alley" loading="lazy">
+                <img class="roblox-slide" src="./assets/images/Roblox/the-pit-2.webp" alt="THE PIT community hangout" loading="lazy">
+              </div>
+              <button class="gallery-control gallery-prev" type="button" data-gallery-prev aria-label="Previous slide">←</button>
+              <button class="gallery-control gallery-next" type="button" data-gallery-next aria-label="Next slide">→</button>
+              <div class="gallery-dots">
+                <button class="active" type="button" data-gallery-dot="0"></button>
+                <button type="button" data-gallery-dot="1"></button>
+              </div>
+              <span class="card-index">15</span>
+              <span class="card-tag">R6 URBAN // 50 PLAYERS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">R6 Social Systems / Arrcube Studio</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">[R6] THE PIT</h3>
+              <p class="card-desc">Underground streetwear &amp; neon-lit urban hangout built for 50-player servers, featuring R6 rig customization, custom lighting shaders, and low-latency social interactions.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Architecture</span>
+                  <strong>R6 Rig &amp; Neon Shaders</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Server Cap</span>
+                  <strong>50 Concurrent Players</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="the-pit">Try Interactive Mockup ✦</button>
+                <a href="https://www.roblox.com/games/91037692023176/THE-PIT" target="_blank" rel="noreferrer" class="btn-ext">View Game ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 16: [+18] VRINTIS CLUB -->
+          <article class="project-card" data-filter-item data-category="systems">
+            <div class="card-visual" data-gallery>
+              <div class="featured-slides">
+                <img class="roblox-slide active" src="./assets/images/Roblox/vrintis-1.webp" alt="VRINTIS CLUB stage" loading="lazy">
+                <img class="roblox-slide" src="./assets/images/Roblox/vrintis-2.webp" alt="VRINTIS CLUB lounge" loading="lazy">
+              </div>
+              <button class="gallery-control gallery-prev" type="button" data-gallery-prev aria-label="Previous slide">←</button>
+              <button class="gallery-control gallery-next" type="button" data-gallery-next aria-label="Next slide">→</button>
+              <div class="gallery-dots">
+                <button class="active" type="button" data-gallery-dot="0"></button>
+                <button type="button" data-gallery-dot="1"></button>
+              </div>
+              <span class="card-index">16</span>
+              <span class="card-tag">HIGH-CAPACITY // 150 PLAYERS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">High-Concurrency Social / Santara</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">[+18] VRINTIS CLUB</h3>
+              <p class="card-desc">High-capacity virtual nightclub engineered for up to 150 concurrent players per server with optimized network replication, VIP lounge permissions, and synchronized club FX.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Metrics</span>
+                  <strong>743+ Visits · 13 Likes</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Concurrency</span>
+                  <strong>150 Players / Instance</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="vrintis">Try Interactive Mockup ✦</button>
+                <a href="https://www.roblox.com/games/135510800767017/VRINTIS-CLUB" target="_blank" rel="noreferrer" class="btn-ext">View Game ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 17: ASTRALL -->
+          <article class="project-card" data-filter-item data-category="systems">
+            <div class="card-visual">
+              <img src="./assets/images/Roblox/astrall-1.webp" alt="ASTRALL neon music lounge" loading="lazy">
+              <span class="card-index">17</span>
+              <span class="card-tag">AUDIO LOUNGE // 2.4K+ VISITS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Music &amp; Lighting Simulation / Solitaire</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">ASTRALL</h3>
+              <p class="card-desc">Atmospheric lo-fi &amp; chill music lounge supporting 100-player servers, featuring curated playlist streaming, reactive neon lighting effects, and synchronized group dance areas.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Metrics</span>
+                  <strong>2,462+ Visits · 31 Likes</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Server Cap</span>
+                  <strong>100 Concurrent Players</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="astrall">Try Interactive Mockup ✦</button>
+                <a href="https://www.roblox.com/games/121810938001997/ASTRALL" target="_blank" rel="noreferrer" class="btn-ext">View Game ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 18: Catch me if u can -->
+          <article class="project-card" data-filter-item data-category="systems">
+            <div class="card-visual">
+              <img src="./assets/images/Roblox/catch-me.jpg" alt="Catch me if u can party game" loading="lazy">
+              <span class="card-index">18</span>
+              <span class="card-tag">MULTIPLAYER PARTY // 50 PLAYERS</span>
+              <div class="card-glare"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-category">Round-Based Game Loop / HAI LABS</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <h3 class="card-title">Catch me if u can</h3>
+              <p class="card-desc">Fast-paced 50-player party &amp; chase simulation built with deterministic round state machines, dynamic tagger assignment, movement powerups, and real-time scoreboard replication.</p>
+              <div class="card-details-grid">
+                <div class="card-detail-item">
+                  <span>Genre</span>
+                  <strong>Party &amp; Casual Engine</strong>
+                </div>
+                <div class="card-detail-item">
+                  <span>Server Cap</span>
+                  <strong>50 Players / Round</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-mockup" data-mockup="catch-me">Try Interactive Mockup ✦</button>
+                <a href="https://www.roblox.com/games/123146408870347/Catch-me-if-u-can" target="_blank" rel="noreferrer" class="btn-ext">View Game ↗</a>
               </div>
             </div>
           </article>
@@ -616,6 +975,21 @@
     </section>
   </main>
 
+
+  <!-- INTERACTIVE MOCKUP SANDBOX MODAL -->
+  <div class="mockup-modal" id="mockupModal" role="dialog" aria-modal="true" aria-labelledby="mockupTitle">
+    <div class="mockup-dialog">
+      <div class="mockup-head">
+        <div>
+          <div class="mockup-head-tag" id="mockupTag">INTERACTIVE SANDBOX</div>
+          <h3 id="mockupTitle">Project Mockup</h3>
+        </div>
+        <button type="button" class="mockup-close" id="mockupCloseBtn" aria-label="Close mockup">✕</button>
+      </div>
+      <div class="mockup-body" id="mockupBody"></div>
+    </div>
+  </div>
+
   <!-- MINIMALIST FOOTER -->
   <footer class="site-footer">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
@@ -628,5 +1002,6 @@
   <script src="./assets/js/three.min.js"></script>
   <script src="./assets/js/3d-core.js"></script>
   <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/mockups.js"></script>
 </body>
 </html>
