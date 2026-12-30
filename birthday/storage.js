@@ -4,14 +4,21 @@ export async function read(){
  const r=await get(path,{access:'private',useCache:false})
  return r?{value:await new Response(r.stream).json(),etag:r.blob.etag}:{value:{count:0,messages:[],instagram:[]}}
 }
-export async function update(edit){
- for(let i=0;i<6;i++){
+let queue=Promise.resolve()
+export function update(edit){
+ const task=queue.then(()=>writeLatest(edit))
+ queue=task.catch(()=>{})
+ return task
+}
+async function writeLatest(edit){
+ for(let i=0;i<12;i++){
   const {value,etag}=await read()
   if(edit(value)===false)return value
   try{
    await put(path,JSON.stringify(value),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,ifMatch:etag})
    return value
-  }catch(e){if(!(e instanceof BlobPreconditionFailedError)||i===5)throw e}
-  await new Promise(r=>setTimeout(r,50+Math.random()*150))
+  }catch(e){const conflict=e instanceof BlobPreconditionFailedError||e.name==='BlobPreconditionFailedError'||/ETag mismatch/i.test(e.message)
+   if(!conflict||i===11)throw e}
+  await new Promise(r=>setTimeout(r,(0.5+Math.random())*Math.min(2000,150*2**i)))
  }
 }

@@ -30,16 +30,26 @@ sky.addEventListener('pointerdown',e=>{
  node.setPointerCapture(e.pointerId)
  node.classList.add('held')
  node.style.zIndex=++layer
- drag={node,id:e.pointerId,x:parseFloat(node.style.left)-e.clientX,y:parseFloat(node.style.top)-e.clientY}
+ drag={node,startX:e.clientX,startY:e.clientY,id:e.pointerId,x:parseFloat(node.style.left)-e.clientX,y:parseFloat(node.style.top)-e.clientY}
 })
 sky.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return
+ if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6)return
+ drag.moved=true
  const {node,x,y}=drag
  positions.set(node.dataset.key,putBubble(node,x+e.clientX,y+e.clientY))
 })
 function drop(e){
  if(!drag||drag.id!==e.pointerId)return
  drag.node.classList.remove('held')
+ if(e.type==='pointerup'&&!drag.moved){
+  const item=JSON.parse(drag.node.dataset.key)
+  book.classList.add('single')
+  wall.replaceChildren(bubble({name:item[0],message:item[1]},Number(drag.node.dataset.index)))
+  book.querySelector('header').firstChild.textContent='Ucapan ♡'
+  book.showModal()
+  book.scrollTop=0
+ }
  drag=null
  if(redraw)drawSky()
 }
@@ -57,22 +67,21 @@ function drawSky(){
   const [x,y]=points[i]||[10+(i*37)%80,(i*.618)%1]
   node.style.setProperty('--speed',3+i%5*.77+'s')
   node.style.setProperty('--delay',-i*1.33+'s')
+  node.dataset.index=idx
+  node.classList.toggle('long',feed[idx].message.length>85)
   sky.append(node)
+  if(node.offsetHeight>Math.max(200,innerHeight*.42))node.classList.add('huge')
   node.dataset.key=JSON.stringify([feed[idx].name,feed[idx].message])
   const pos=positions.get(node.dataset.key)
   if(pos)putBubble(node,pos.x*w,pos.y*h)
-  else{
-   const pad=node.offsetWidth/2+12
-   node.style.left=Math.max(pad,Math.min(w-pad,w*x/100))+'px'
-   node.style.top=Math.min(h-node.offsetHeight/2-10,Math.max(96,stage.offsetTop+stage.offsetHeight*y))+'px'
-  }
+  else putBubble(node,w*x/100,stage.offsetTop+stage.offsetHeight*y)
  }
 }
 function setFeed(items){
  if(JSON.stringify(items)===JSON.stringify(feed))return
  feed=items;offset=0
  $('total').textContent=feed.length
- wall.replaceChildren(...feed.map(bubble).reverse())
+ if(!book.classList.contains('single'))wall.replaceChildren(...feed.map(bubble).reverse())
  drawSky()
 }
 async function loadWishes(){
@@ -82,7 +91,13 @@ async function loadWishes(){
   if(r.ok)setFeed(await r.json())
  }catch{}
 }
-$('clouds').onclick=()=>book.showModal()
+$('clouds').onclick=()=>{
+ book.classList.remove('single')
+ book.querySelector('header').firstChild.textContent='Semua ucapan ♡'
+ wall.replaceChildren(...feed.map(bubble).reverse())
+ book.showModal()
+ book.scrollTop=0
+}
 $('dismiss').onclick=()=>book.close()
 new ResizeObserver(drawSky).observe(stage)
 new ResizeObserver(drawSky).observe($('page'))
