@@ -12,9 +12,10 @@ export default async function handler(req,res){
  if(recent.has(ip))return res.status(429).end()
  recent.set(ip,now)
  await update(d=>{
-  if(d.messages.some(m=>m.name===name.trim()&&m.message===message.trim()))return false
+  if(d.messages.some(m=>m.public===(req.body.public===true)&&m.name===name.trim()&&m.message===message.trim()))return false
   if(d.messages.length>=2500)throw Error('full')
-  d.messages.push({name:name.trim(),message:message.trim(),at:new Date().toISOString()})
+  d.messages.push({public:req.body.public===true,name:name.trim(),message:message.trim(),at:new Date().toISOString()})
  })
  res.json({ok:true})
 }
+
