@@ -16,3 +16,6 @@ header,form,#count{position:relative;z-index:2}
 #wall .bubble:nth-child(even){margin-left:auto}
 @media(max-width:680px){.bubble{padding:6px 9px;border-width:1.7px}#sky .bubble{max-width:36vw}#sky .bubble span{-webkit-line-clamp:3}#sky{mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}.brand{font-size:21px}#clouds{padding:7px 10px;margin-right:9px}}
 @media(prefers-reduced-motion:reduce){#sky .bubble{transform:translate(-50%,-50%)}}
+#sky .bubble{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sky .bubble.held{animation-play-state:paused;cursor:grabbing;box-shadow:0 4px 0 #75403b,0 12px 20px #673c3933}
+#sky:has(.held){z-index:3}
