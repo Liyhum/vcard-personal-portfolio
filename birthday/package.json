@@ -1,0 +1,11 @@
+{
+  "name": "birthday",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}
