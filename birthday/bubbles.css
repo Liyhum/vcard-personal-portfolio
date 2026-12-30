@@ -1,0 +1,21 @@
+#sky{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+header,form,#count{position:relative;z-index:2}
+#clouds{margin-left:auto;margin-right:12px;border:2px solid;border-radius:22px;padding:7px 12px;background:#fff;box-shadow:0 3px;font-size:14px}
+#clouds svg{width:18px;height:18px;margin-right:5px}
+.bubble{position:absolute;width:max-content;max-width:min(37vw,228px);background:var(--tint);border:2px solid #75403b;border-radius:19px 19px 19px 5px;text-align:left;padding:8px 13px;box-shadow:0 3px 0 #75403b,0 8px 14px #673c391c;overflow-wrap:anywhere;font-size:clamp(12px,2.9vw,15px);line-height:1.28;animation:drift var(--speed) ease-in-out infinite alternate;animation-delay:var(--delay)}
+.bubble:nth-child(even){border-radius:19px 19px 5px 19px;text-align:right}
+.bubble b{display:block;font:inherit;color:#904154;font-size:.9em}
+.bubble span{display:block;white-space:pre-wrap}
+#sky .bubble span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes drift{from{transform:translate(-50%,-50%) translate(-5px,-14px) rotate(-5deg)}to{transform:translate(-50%,-50%) translate(6px,15px) rotate(4deg)}}
+#book{color:inherit;background:#fff9eb;border:3px solid;border-radius:26px;width:min(92vw,460px);max-height:80svh;padding:0 18px 22px}
+#book::backdrop{background:#42152b66}
+#book header{position:sticky;top:0;padding:16px 0;background:#fff9eb;font:23px Joy}
+#book button{font:17px Nun;padding:8px}
+#wall .bubble{position:relative;animation:none;margin:8px 0 16px;max-width:90%}
+#wall .bubble:nth-child(even){margin-left:auto}
+@media(max-width:680px){.bubble{padding:6px 9px;border-width:1.7px}#sky .bubble{max-width:36vw}#sky .bubble span{-webkit-line-clamp:3}#sky{mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}.brand{font-size:21px}#clouds{padding:7px 10px;margin-right:9px}}
+@media(prefers-reduced-motion:reduce){#sky .bubble{transform:translate(-50%,-50%)}}
+#sky .bubble{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sky .bubble.held{animation-play-state:paused;cursor:grabbing;box-shadow:0 4px 0 #75403b,0 12px 20px #673c3933}
+#sky:has(.held){z-index:3}
