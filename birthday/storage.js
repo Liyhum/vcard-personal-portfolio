@@ -14,7 +14,12 @@ export function update(edit){
 async function writeLatest(edit){
  for(let i=0;i<6;i++){
   const {value,etag}=await read()
+  const previous=value.messages.map(m=>JSON.stringify(m))
   if(edit(value)===false)return value
+  // Guestbook writes must only append. Fail closed before touching the blob.
+  if(previous.some((entry,i)=>JSON.stringify(value.messages[i])!==entry)){
+   throw Error('Refusing to overwrite existing guestbook entries')
+  }
   try{
    await put(path,JSON.stringify(value),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,ifMatch:etag})
    return value
